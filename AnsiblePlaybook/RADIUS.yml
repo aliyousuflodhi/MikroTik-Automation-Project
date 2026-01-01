@@ -1,0 +1,12 @@
+---
+- name: Configure RADIUS on MikroTik
+  hosts: mikrotik
+  gather_facts: no
+  connection: network_cli
+  collections:
+    - community.routeros
+  tasks:
+    - name: Add RADIUS client
+      routeros_command:
+        commands:
+          - /radius add address=35.227.71.209 secret=testing123 service=hotspot
